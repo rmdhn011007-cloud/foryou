@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    background: linear-gradient(135deg,
+    #fff0f5,
+    #ffe4ec,
+    #ffd6e7
+);
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+.scene{
+    position:relative;
+    width:900px;
+    height:500px;
+}
+
+.character{
+    position:absolute;
+    right: -100px;
+    bottom: 0px;
+    width: 350px;
+    height: auto;
+}
+
+#heartContainer{
+    position:absolute;
+    left: 20px;
+    top:50px;
+    width: 100px;
+    height:400px;
+}
+
+.heart{
+    position:absolute;
+    font-size:28px;
+    animation:pop .5s ease;
+}
+
+.fly{
+    position:absolute;
+    font-size:22px;
+    right:800px;
+    bottom:400px;
+    height: 120px;
+    animation:fly 0.8s linear forwards;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes fly{
+    from{
+        transform:translate(0,0);
+        opacity:1;
+    }
+    to{
+        transform:translate(-120px,-80px);
+        opacity:0;
+    }
+}
+.loveText{
+    position:absolute;
+    text-align: center;
+    width: 55%;
+    top:420px;
+
+    font-size:48px;
+    font-weight:bold;
+    color:#ff4d88;
+
+    opacity:0;
+    transform:translateY(30px);
+
+    animation:showText 1s ease forwards;
+}
+
+@keyframes showText{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.floatingHeart{
+    position:fixed;
+    bottom:-50px;
+    font-size:30px;
+    pointer-events:none;
+
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(0.8);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+
+    <img src="cat-removebg-preview.png" class="character">
+    <div id="heartContainer"></div>
+
+</div>
+
+<script>
+
+const container = document.getElementById("heartContainer");
+
+const shape = [
+"00011000011000",
+"00111100111100",
+"01111111111110",
+"11111111111111",
+"11111111111111",
+"11111111111111",
+"01111111111110",
+"00111111111100",
+"00011111111000",
+"00001111110000",
+"00000111100000",
+"00000011000000"
+];
+
+let hearts = [];
+
+shape.forEach((row,y)=>{
+    row.split('').forEach((cell,x)=>{
+        if(cell==="1"){
+            hearts.push({
+                x:x*30,
+                y:y*30
+            });
+        }
+    });
+});
+
+let completed = 0;
+
+// acak posisi muncul
+const shuffled = [...hearts].sort(() => Math.random() - 0.5);
+
+shuffled.forEach((heart,index)=>{
+
+    setTimeout(()=>{
+
+        const h = document.createElement("div");
+
+        h.className = "heart";
+        h.innerHTML = "❤️";
+
+        h.style.left = heart.x + "px";
+        h.style.top = heart.y + "px";
+
+        container.appendChild(h);
+
+        completed++;
+
+        if(completed === hearts.length){
+
+    showText();
+
+    setTimeout(()=>{
+        startFloatingHearts();
+    },1000);
+
+}
+
+    }, index * 50);
+
+});
+
+function showText(){
+
+    const text = document.createElement("div");
+
+    text.className = "loveText";
+
+    document.querySelector(".scene")
+    .appendChild(text);
+
+    const message = "I Love You ecaa! ❤️";
+
+    let i = 0;
+
+    const typing = setInterval(()=>{
+
+        text.innerHTML += message[i];
+
+        i++;
+
+        if(i >= message.length){
+            clearInterval(typing);
+        }
+
+    },100);
+}
+
+function startFloatingHearts(){
+
+    setInterval(()=>{
+
+        const heart = document.createElement("div");
+
+        heart.className = "floatingHeart";
+
+        const emojis = ["❤️","💖","💕","💗","💓","💐","🌹","🌸","🍀","✨","⭐","🌻",];
+
+        heart.innerHTML =
+            emojis[Math.floor(Math.random()*emojis.length)];
+
+        heart.style.left =
+            Math.random() * window.innerWidth + "px";
+
+        heart.style.fontSize =
+            (35 + Math.random()*30) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+
+    },250);
+
+}
+
+createHeart();
+
+</script>
+
+</body>
+</html>
